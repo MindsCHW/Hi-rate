@@ -61,7 +61,7 @@ const Navbar = () => {
   };
 
   return (
-    <header className="h-[60px] bg-white border-b border-borderColor flex items-center justify-between px-4 shrink-0">
+    <header className="h-[60px] bg-white border-b border-borderColor flex items-center justify-between px-4 shrink-0 relative z-[1000]">
       <div className="flex items-center gap-4">
         <button 
           onClick={() => window.dispatchEvent(new Event('toggle-mobile-sidebar'))}

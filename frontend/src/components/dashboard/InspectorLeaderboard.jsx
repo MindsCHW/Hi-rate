@@ -15,7 +15,7 @@ const InspectorLeaderboard = () => {
     <div className="bg-white border border-borderColor rounded-xl p-5 shadow-sm">
       <div className="flex justify-between items-center mb-6">
         <h3 className="text-gray-700 font-bold text-sm tracking-wide uppercase">Inspector Leaderboard</h3>
-        <span className="text-xs text-primary font-medium cursor-pointer hover:underline">View All</span>
+        <span className="text-xs text-[#5cb85c] font-medium cursor-pointer hover:underline">View All</span>
       </div>
 
       <div className="space-y-4">
@@ -28,7 +28,7 @@ const InspectorLeaderboard = () => {
             className="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg transition-colors border border-transparent hover:border-gray-100"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-100 to-indigo-100 flex items-center justify-center text-blue-700 font-bold text-sm shadow-inner">
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#5cb85c]/20 to-[#5cb85c]/10 flex items-center justify-center text-[#5cb85c] font-bold text-sm shadow-inner">
                 {inspector.avatar}
               </div>
               <div>

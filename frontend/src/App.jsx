@@ -6,6 +6,9 @@ import RoadSummaryPage from './pages/RoadSummaryPage';
 import RatingDetailPage from './pages/RatingDetailPage';
 import DashboardPage from './pages/DashboardPage';
 import ClonePage from './pages/ClonePage';
+import NotificationPage from './pages/NotificationPage';
+import UserManagementPage from './pages/UserManagementPage';
+import UserInsightsPage from './pages/UserInsightsPage';
 
 function App() {
   return (
@@ -13,6 +16,10 @@ function App() {
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
       <Route path="/dashboard" element={<DashboardPage />} />
       <Route path="/demo" element={<ClonePage />} />
+      <Route path="/notifications" element={<NotificationPage />} />
+      <Route path="/users" element={<UserManagementPage />} />
+      <Route path="/user-insights" element={<UserInsightsPage />} />
+      <Route path="/user-insights/:userId" element={<UserInsightsPage />} />
       <Route path="/rating" element={<RatingPage />} />
       <Route path="/role" element={<RolePermissionPage />} />
       <Route path="/rating/:roadId" element={<RoadSummaryPage />} />
@@ -20,5 +27,5 @@ function App() {
     </Routes>
   );
 }
-
+ 
 export default App;
