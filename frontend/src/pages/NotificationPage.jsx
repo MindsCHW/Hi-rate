@@ -22,7 +22,7 @@ import {
 
 // Fallback seed of 24 users (exactly 18 Active and 6 Inactive)
 const fallbackUsers = [
-  { id: '1234201', name: 'Sravya', username: 'sravya', email: 'sravyagokada@gmail.com', role: 'Administrator', status: 'Active', avatarColor: 'bg-blue-600' },
+  { id: '1234201', name: 'Sravya', username: 'sravya', email: 'sravyagokada@gmail.com', role: 'Administrator', status: 'Active', avatarColor: 'bg-green-600' },
   { id: '1234202', name: 'Rahul Kumar', username: 'rahul', email: 'rahulkumar@gmail.com', role: 'User', status: 'Active', avatarColor: 'bg-emerald-600' },
   { id: '1234203', name: 'Kiran Reddy', username: 'kiran', email: 'kiranreddy@gmail.com', role: 'User', status: 'Active', avatarColor: 'bg-indigo-600' },
   { id: '1234204', name: 'Mahesh', username: 'mahesh', email: 'mahesh@gmail.com', role: 'User', status: 'Inactive', avatarColor: 'bg-rose-600' },
@@ -30,7 +30,7 @@ const fallbackUsers = [
   { id: '1234206', name: 'Priyanshu Sharma', username: 'priyanshu', email: 'priyanshu@gmail.com', role: 'User', status: 'Active', avatarColor: 'bg-purple-600' },
   { id: '1234207', name: 'Pooja Patel', username: 'pooja', email: 'poojapatel@gmail.com', role: 'Administrator', status: 'Active', avatarColor: 'bg-teal-600' },
   { id: '1234208', name: 'Swaraj Patnaik', username: 'swaraj', email: 'swaraj@gmail.com', role: 'User', status: 'Inactive', avatarColor: 'bg-slate-600' },
-  { id: '1234209', name: 'Amit Singh', username: 'amit', email: 'amitsingh@gmail.com', role: 'User', status: 'Active', avatarColor: 'bg-blue-500' },
+  { id: '1234209', name: 'Amit Singh', username: 'amit', email: 'amitsingh@gmail.com', role: 'User', status: 'Active', avatarColor: 'bg-green-500' },
   { id: '1234210', name: 'Neha Sharma', username: 'neha', email: 'nehasharma@gmail.com', role: 'User', status: 'Active', avatarColor: 'bg-pink-500' },
   { id: '1234211', name: 'Vikram Malhotra', username: 'vikram', email: 'vikramm@gmail.com', role: 'User', status: 'Active', avatarColor: 'bg-orange-500' },
   { id: '1234212', name: 'Deepa Rao', username: 'deepa', email: 'deeparao@gmail.com', role: 'User', status: 'Inactive', avatarColor: 'bg-red-500' },
@@ -44,7 +44,7 @@ const fallbackUsers = [
   { id: '1234220', name: 'Nidhi Gupta', username: 'nidhi', email: 'nidhig@gmail.com', role: 'User', status: 'Active', avatarColor: 'bg-violet-500' },
   { id: '1234221', name: 'Pavan Kalyan', username: 'pavan', email: 'pavank@gmail.com', role: 'User', status: 'Active', avatarColor: 'bg-fuchsia-600' },
   { id: '1234222', name: 'Ramya Krishna', username: 'ramya', email: 'ramyak@gmail.com', role: 'User', status: 'Inactive', avatarColor: 'bg-indigo-500' },
-  { id: '1234223', name: 'Suresh Raina', username: 'suresh', email: 'sureshr@gmail.com', role: 'User', status: 'Active', avatarColor: 'bg-blue-700' },
+  { id: '1234223', name: 'Suresh Raina', username: 'suresh', email: 'sureshr@gmail.com', role: 'User', status: 'Active', avatarColor: 'bg-green-700' },
   { id: '1234224', name: 'Swapna Reddy', username: 'swapna', email: 'swapnar@gmail.com', role: 'User', status: 'Inactive', avatarColor: 'bg-emerald-700' }
 ];
 
@@ -128,6 +128,12 @@ const NotificationPage = () => {
   });
 
   const selectedEmployee = users.find(u => (u.id || u.email) === selectedUserId);
+
+  useEffect(() => {
+    if (selectedEmployee) {
+      localStorage.setItem('hirate-selected-user', selectedEmployee.name);
+    }
+  }, [selectedEmployee]);
 
   // Form State (initialized exactly to match the Sravya values in the reference mockup)
   const [formData, setFormData] = useState({
@@ -324,6 +330,7 @@ const NotificationPage = () => {
         status: 'Completed',
         due: '2026-07-13',
         assignedOn: '13 Jul 2026, 11:20 AM',
+        completedOn: '13 Jul 2026, 12:25 PM',
         timeline: [
           {
             timestamp: '13 Jul 2026, 11:20 AM',
@@ -344,7 +351,36 @@ const NotificationPage = () => {
             remarks: 'All rating details submitted.'
           }
         ]
-      }
+      },
+      // --- Rahul Kumar Completed Tasks ---
+      { id: 't-rahul-1', userName: 'Rahul Kumar', project: 'DATL', category: 'Roadway', routeSection: 'DATL', routeSectionName: 'Delhi Agra Tollway Limited (DATL)', subSection: 'Pages 81-120', priority: 'Medium', status: 'Completed', due: '2026-07-25', assignedOn: '23 Jul 2026, 10:00 AM', completedOn: '24 Jul 2026, 02:00 PM', timeline: [{ timestamp: '24 Jul 2026, 02:00 PM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-rahul-2', userName: 'Rahul Kumar', project: 'DATL', category: 'Drainage', routeSection: 'DATL', routeSectionName: 'Delhi Agra Tollway Limited (DATL)', subSection: 'Pages 41-80', priority: 'Medium', status: 'Completed', due: '2026-07-23', assignedOn: '21 Jul 2026, 10:00 AM', completedOn: '22 Jul 2026, 11:30 AM', timeline: [{ timestamp: '22 Jul 2026, 11:30 AM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-rahul-3', userName: 'Rahul Kumar', project: 'DATL', category: 'Roadway', routeSection: 'DATL', routeSectionName: 'Delhi Agra Tollway Limited (DATL)', subSection: 'Pages 1-40', priority: 'Medium', status: 'Completed', due: '2026-07-23', assignedOn: '21 Jul 2026, 10:00 AM', completedOn: '22 Jul 2026, 03:30 PM', timeline: [{ timestamp: '22 Jul 2026, 03:30 PM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-rahul-4', userName: 'Rahul Kumar', project: 'APFI', category: 'Structures', routeSection: 'APFI', routeSectionName: 'Andhra Pradesh Expressway Limited (APFI)', subSection: 'Pages 1-35', priority: 'Medium', status: 'Completed', due: '2026-07-24', assignedOn: '22 Jul 2026, 10:00 AM', completedOn: '23 Jul 2026, 01:00 PM', timeline: [{ timestamp: '23 Jul 2026, 01:00 PM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-rahul-5', userName: 'Rahul Kumar', project: 'NAM', category: 'Signage', routeSection: 'NAM', routeSectionName: 'N A M Expressway Limited (NAMEL)', subSection: 'Pages 1-24', priority: 'Medium', status: 'Completed', due: '2026-07-22', assignedOn: '20 Jul 2026, 10:00 AM', completedOn: '21 Jul 2026, 04:00 PM', timeline: [{ timestamp: '21 Jul 2026, 04:00 PM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-rahul-6', userName: 'Rahul Kumar', project: 'NAM', category: 'Signage', routeSection: 'NAM', routeSectionName: 'N A M Expressway Limited (NAMEL)', subSection: 'Pages 25-60', priority: 'Medium', status: 'Completed', due: '2026-07-26', assignedOn: '24 Jul 2026, 10:00 AM', completedOn: '25 Jul 2026, 05:00 PM', timeline: [{ timestamp: '25 Jul 2026, 05:00 PM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-rahul-7', userName: 'Rahul Kumar', project: 'NAM', category: 'Roadway', routeSection: 'NAM', routeSectionName: 'N A M Expressway Limited (NAMEL)', subSection: 'Pages 61-82', priority: 'Medium', status: 'Completed', due: '2026-07-27', assignedOn: '25 Jul 2026, 10:00 AM', completedOn: '26 Jul 2026, 10:00 AM', timeline: [{ timestamp: '26 Jul 2026, 10:00 AM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-rahul-8', userName: 'Rahul Kumar', project: 'APEL', category: 'Structures', routeSection: 'APEL', routeSectionName: 'Andhra Pradesh Expressway Limited (APEL)', subSection: 'Pages 1-13', priority: 'Medium', status: 'Completed', due: '2026-07-28', assignedOn: '26 Jul 2026, 10:00 AM', completedOn: '27 Jul 2026, 11:00 AM', timeline: [{ timestamp: '27 Jul 2026, 11:00 AM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-rahul-9', userName: 'Rahul Kumar', project: 'BFHL', category: 'Roadway', routeSection: 'BFHL', routeSectionName: 'Baharampore Farakka Highways Limited(BFHL)', subSection: 'Pages 1-50', priority: 'Medium', status: 'Completed', due: '2026-07-03', assignedOn: '01 Jul 2026, 10:00 AM', completedOn: '02 Jul 2026, 02:00 PM', timeline: [{ timestamp: '02 Jul 2026, 02:00 PM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-rahul-10', userName: 'Rahul Kumar', project: 'BFHL', category: 'Drainage', routeSection: 'BFHL', routeSectionName: 'Baharampore Farakka Highways Limited(BFHL)', subSection: 'Pages 51-120', priority: 'Medium', status: 'Completed', due: '2026-07-06', assignedOn: '04 Jul 2026, 10:00 AM', completedOn: '05 Jul 2026, 04:00 PM', timeline: [{ timestamp: '05 Jul 2026, 04:00 PM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-rahul-11', userName: 'Rahul Kumar', project: 'BWHPL', category: 'Roadway', routeSection: 'BWHPL', routeSectionName: 'DBL Borgaon Watambare Highways Private Limited(BWHPL)', subSection: 'Pages 1-60', priority: 'Medium', status: 'Completed', due: '2026-07-10', assignedOn: '08 Jul 2026, 10:00 AM', completedOn: '09 Jul 2026, 12:00 PM', timeline: [{ timestamp: '09 Jul 2026, 12:00 PM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-rahul-12', userName: 'Rahul Kumar', project: 'BWHPL', category: 'Landscaping', routeSection: 'BWHPL', routeSectionName: 'DBL Borgaon Watambare Highways Private Limited(BWHPL)', subSection: 'Pages 61-150', priority: 'Medium', status: 'Completed', due: '2026-07-13', assignedOn: '11 Jul 2026, 10:00 AM', completedOn: '12 Jul 2026, 03:00 PM', timeline: [{ timestamp: '12 Jul 2026, 03:00 PM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-rahul-13', userName: 'Rahul Kumar', project: 'DATL', category: 'Structures', routeSection: 'DATL', routeSectionName: 'Delhi Agra Tollway Limited (DATL)', subSection: 'Pages 121-200', priority: 'Medium', status: 'Completed', due: '2026-07-17', assignedOn: '15 Jul 2026, 10:00 AM', completedOn: '16 Jul 2026, 05:00 PM', timeline: [{ timestamp: '16 Jul 2026, 05:00 PM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-rahul-14', userName: 'Rahul Kumar', project: 'DHMEPL', category: 'Roadway', routeSection: 'DHMEPL', routeSectionName: 'Delhi Hapur Meerut Expressway Private Limited(DHMEPL)', subSection: 'Pages 1-92', priority: 'Medium', status: 'Completed', due: '2026-07-19', assignedOn: '17 Jul 2026, 10:00 AM', completedOn: '18 Jul 2026, 01:00 PM', timeline: [{ timestamp: '18 Jul 2026, 01:00 PM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-rahul-15', userName: 'Rahul Kumar', project: 'GAEPL', category: 'Roadway', routeSection: 'GAEPL', routeSectionName: 'Ghaziabad Aligarh Expressway Private Limited(GAEPL)', subSection: 'Pages 1-17', priority: 'Medium', status: 'Completed', due: '2026-07-30', assignedOn: '28 Jul 2026, 10:00 AM', completedOn: '29 Jul 2026, 04:00 PM', timeline: [{ timestamp: '29 Jul 2026, 04:00 PM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+
+      // --- Sravya Completed Tasks ---
+      { id: 't-sravya-1', userName: 'Sravya', project: 'DATL', category: 'Roadway', routeSection: 'DATL', routeSectionName: 'Delhi Agra Tollway Limited (DATL)', subSection: 'Pages 1-15', priority: 'Medium', status: 'Completed', due: '2026-07-22', assignedOn: '20 Jul 2026, 10:00 AM', completedOn: '21 Jul 2026, 10:00 AM', timeline: [{ timestamp: '21 Jul 2026, 10:00 AM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-sravya-2', userName: 'Sravya', project: 'DATL', category: 'Drainage', routeSection: 'DATL', routeSectionName: 'Delhi Agra Tollway Limited (DATL)', subSection: 'Pages 16-35', priority: 'Medium', status: 'Completed', due: '2026-07-23', assignedOn: '21 Jul 2026, 10:00 AM', completedOn: '22 Jul 2026, 11:30 AM', timeline: [{ timestamp: '22 Jul 2026, 11:30 AM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-sravya-3', userName: 'Sravya', project: 'DATL', category: 'Roadway', routeSection: 'DATL', routeSectionName: 'Delhi Agra Tollway Limited (DATL)', subSection: 'Pages 36-45', priority: 'Medium', status: 'Completed', due: '2026-07-24', assignedOn: '22 Jul 2026, 10:00 AM', completedOn: '23 Jul 2026, 03:00 PM', timeline: [{ timestamp: '23 Jul 2026, 03:00 PM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-sravya-4', userName: 'Sravya', project: 'APFI', category: 'Structures', routeSection: 'APFI', routeSectionName: 'Andhra Pradesh Expressway Limited (APFI)', subSection: 'Pages 1-25', priority: 'Medium', status: 'Completed', due: '2026-07-25', assignedOn: '23 Jul 2026, 10:00 AM', completedOn: '24 Jul 2026, 12:00 PM', timeline: [{ timestamp: '24 Jul 2026, 12:00 PM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-sravya-5', userName: 'Sravya', project: 'NAM', category: 'Signage', routeSection: 'NAM', routeSectionName: 'N A M Expressway Limited (NAMEL)', subSection: 'Pages 1-18', priority: 'Medium', status: 'Completed', due: '2026-07-26', assignedOn: '24 Jul 2026, 10:00 AM', completedOn: '25 Jul 2026, 02:00 PM', timeline: [{ timestamp: '25 Jul 2026, 02:00 PM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-sravya-6', userName: 'Sravya', project: 'NAM', category: 'Roadway', routeSection: 'NAM', routeSectionName: 'N A M Expressway Limited (NAMEL)', subSection: 'Pages 19-30', priority: 'Medium', status: 'Completed', due: '2026-07-27', assignedOn: '25 Jul 2026, 10:00 AM', completedOn: '26 Jul 2026, 03:00 PM', timeline: [{ timestamp: '26 Jul 2026, 03:00 PM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-sravya-7', userName: 'Sravya', project: 'APEL', category: 'Structures', routeSection: 'APEL', routeSectionName: 'Andhra Pradesh Expressway Limited (APEL)', subSection: 'Pages 1-8', priority: 'Medium', status: 'Completed', due: '2026-07-28', assignedOn: '26 Jul 2026, 10:00 AM', completedOn: '27 Jul 2026, 04:00 PM', timeline: [{ timestamp: '27 Jul 2026, 04:00 PM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-sravya-8', userName: 'Sravya', project: 'BFHL', category: 'Drainage', routeSection: 'BFHL', routeSectionName: 'Baharampore Farakka Highways Limited(BFHL)', subSection: 'Pages 1-40', priority: 'Medium', status: 'Completed', due: '2026-07-06', assignedOn: '04 Jul 2026, 10:00 AM', completedOn: '05 Jul 2026, 11:00 AM', timeline: [{ timestamp: '05 Jul 2026, 11:00 AM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-sravya-9', userName: 'Sravya', project: 'BWHPL', category: 'Roadway', routeSection: 'BWHPL', routeSectionName: 'DBL Borgaon Watambare Highways Private Limited(BWHPL)', subSection: 'Pages 1-50', priority: 'Medium', status: 'Completed', due: '2026-07-13', assignedOn: '11 Jul 2026, 10:00 AM', completedOn: '12 Jul 2026, 12:00 PM', timeline: [{ timestamp: '12 Jul 2026, 12:00 PM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-sravya-10', userName: 'Sravya', project: 'DHMEPL', category: 'Roadway', routeSection: 'DHMEPL', routeSectionName: 'Delhi Hapur Meerut Expressway Private Limited(DHMEPL)', subSection: 'Pages 1-60', priority: 'Medium', status: 'Completed', due: '2026-07-19', assignedOn: '17 Jul 2026, 10:00 AM', completedOn: '18 Jul 2026, 04:00 PM', timeline: [{ timestamp: '18 Jul 2026, 04:00 PM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] },
+      { id: 't-sravya-11', userName: 'Sravya', project: 'GAEPL', category: 'Roadway', routeSection: 'GAEPL', routeSectionName: 'Ghaziabad Aligarh Expressway Private Limited(GAEPL)', subSection: 'Pages 1-10', priority: 'Medium', status: 'Completed', due: '2026-07-30', assignedOn: '28 Jul 2026, 10:00 AM', completedOn: '29 Jul 2026, 01:00 PM', timeline: [{ timestamp: '29 Jul 2026, 01:00 PM', action: 'Marked Completed', performedBy: 'Admin', remarks: 'Task completed.' }] }
     ];
     localStorage.setItem('hirate-assignments', JSON.stringify(initialAssignments));
     return initialAssignments;
@@ -831,7 +867,7 @@ const NotificationPage = () => {
     }
     const initials = user.name ? user.name.split(' ').map(n => n[0]).join('') : 'U';
     return (
-      <div className={`w-8 h-8 rounded-full ${user.avatarColor || 'bg-blue-600'} text-white flex items-center justify-center font-bold text-xs shrink-0`}>
+      <div className={`w-8 h-8 rounded-full ${user.avatarColor || 'bg-green-600'} text-white flex items-center justify-center font-bold text-xs shrink-0`}>
         {initials}
       </div>
     );
@@ -857,7 +893,7 @@ const NotificationPage = () => {
             {/* New Bulk Assignment Button */}
             <button
               onClick={() => setIsBulkOpen(true)}
-              className="px-5 h-10 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-bold shadow-sm transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer shrink-0"
+              className="px-5 h-10 bg-green-600 hover:bg-green-700 text-white rounded-lg text-sm font-bold shadow-sm transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer shrink-0"
             >
               Bulk Assignment
             </button>
@@ -867,7 +903,7 @@ const NotificationPage = () => {
           <div className="grid grid-cols-5 gap-4 shrink-0">
             {/* Stat Card 1: Total Users */}
             <div className="bg-white rounded-lg border border-gray-200 p-4 shadow-sm flex items-center gap-4 hover:shadow-md transition-shadow duration-200">
-              <div className="w-12 h-12 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0">
+              <div className="w-12 h-12 rounded-lg bg-green-50 text-green-600 flex items-center justify-center text-xl shrink-0">
                 <LuUsers />
               </div>
               <div className="min-w-0">
@@ -947,7 +983,7 @@ const NotificationPage = () => {
                         placeholder="Search by name, username or email..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full h-10 pl-10 pr-4 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 text-textColor placeholder-gray-400 transition-colors"
+                        className="w-full h-10 pl-10 pr-4 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:border-green-600 focus:ring-1 focus:ring-green-600 text-textColor placeholder-gray-400 transition-colors"
                       />
                     </div>
 
@@ -955,7 +991,7 @@ const NotificationPage = () => {
                     <select
                       value={statusFilter}
                       onChange={(e) => setStatusFilter(e.target.value)}
-                      className="h-10 px-3 border border-gray-200 rounded-lg text-xs bg-white text-gray-700 font-semibold focus:outline-none focus:border-blue-600 cursor-pointer shrink-0"
+                      className="h-10 px-3 border border-gray-200 rounded-lg text-xs bg-white text-gray-700 font-semibold focus:outline-none focus:border-green-600 cursor-pointer shrink-0"
                     >
                       <option value="">Status: All</option>
                       <option value="Active">Active</option>
@@ -966,7 +1002,7 @@ const NotificationPage = () => {
                     <select
                       value={roleFilter}
                       onChange={(e) => setRoleFilter(e.target.value)}
-                      className="h-10 px-3 border border-gray-200 rounded-lg text-xs bg-white text-gray-700 font-semibold focus:outline-none focus:border-blue-600 cursor-pointer shrink-0"
+                      className="h-10 px-3 border border-gray-200 rounded-lg text-xs bg-white text-gray-700 font-semibold focus:outline-none focus:border-green-600 cursor-pointer shrink-0"
                     >
                       <option value="">Role: All</option>
                       <option value="User">User</option>
@@ -1001,7 +1037,7 @@ const NotificationPage = () => {
                                 }
                               }}
                               className={`hover:bg-gray-50/50 transition-colors cursor-pointer ${
-                                isSelected ? 'bg-blue-50/40 border-l-[3px] border-l-blue-600' : 'border-l-[3px] border-l-transparent'
+                                isSelected ? 'bg-green-50/40 border-l-[3px] border-l-green-600' : 'border-l-[3px] border-l-transparent'
                               }`}
                             >
                               <td className="py-3 px-4 text-center">
@@ -1011,7 +1047,7 @@ const NotificationPage = () => {
                                   checked={isSelected}
                                   disabled={!isActive}
                                   onChange={() => setSelectedUserId(currentId)}
-                                  className="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500 focus:ring-1 cursor-pointer disabled:opacity-40"
+                                  className="w-4 h-4 text-green-600 border-gray-300 focus:ring-green-500 focus:ring-1 cursor-pointer disabled:opacity-40"
                                 />
                               </td>
                               <td className="py-3 px-4">
@@ -1046,8 +1082,8 @@ const NotificationPage = () => {
                                     !isActive
                                       ? 'border-gray-200 text-gray-300 cursor-not-allowed bg-white'
                                       : isSelected 
-                                        ? 'bg-blue-600 text-white border-blue-600 shadow-sm cursor-pointer' 
-                                        : 'border-blue-600 text-blue-600 hover:bg-blue-50/50 bg-white cursor-pointer'
+                                        ? 'bg-green-600 text-white border-green-600 shadow-sm cursor-pointer' 
+                                        : 'border-green-600 text-green-600 hover:bg-green-50/50 bg-white cursor-pointer'
                                   }`}
                                   title={!isActive ? "Inactive users cannot receive assignments." : "Assign"}
                                 >
@@ -1093,7 +1129,7 @@ const NotificationPage = () => {
                         onClick={() => setUserPage(p)}
                         className={`w-8 h-8 rounded-lg text-xs font-bold transition-all duration-200 border cursor-pointer ${
                           userPage === p 
-                            ? 'bg-blue-600 text-white border-blue-600' 
+                            ? 'bg-green-600 text-white border-green-600' 
                             : 'bg-white border-gray-200 hover:bg-gray-50 text-gray-600'
                         }`}
                       >
@@ -1147,7 +1183,7 @@ const NotificationPage = () => {
                           type="button"
                           onClick={() => setIsProjDropdownOpen(!isProjDropdownOpen)}
                           onKeyDown={handleProjKeyDown}
-                          className="w-full h-10 px-3 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600 text-textColor font-medium flex items-center justify-between cursor-pointer"
+                          className="w-full h-10 px-3 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus-within:border-green-600 focus-within:ring-1 focus-within:ring-green-600 text-textColor font-medium flex items-center justify-between cursor-pointer"
                         >
                           <span className="truncate">{formData.roadProject || 'Select Project'}</span>
                           <LuChevronDown className="text-gray-400 text-base" />
@@ -1184,9 +1220,9 @@ const NotificationPage = () => {
                                       setIsProjDropdownOpen(false);
                                       setProjDropdownSearch('');
                                     }}
-                                    className={`w-full text-left px-3 py-2 text-xs hover:bg-blue-50/50 transition-colors font-medium ${
+                                    className={`w-full text-left px-3 py-2 text-xs hover:bg-green-50/50 transition-colors font-medium ${
                                       formData.roadProject === project 
-                                        ? 'bg-blue-50 text-blue-600' 
+                                        ? 'bg-green-50 text-green-600' 
                                         : projActiveIndex === index 
                                           ? 'bg-gray-50 text-textColor'
                                           : 'text-textColor'
@@ -1214,7 +1250,7 @@ const NotificationPage = () => {
                           type="button"
                           onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                           onKeyDown={handleRouteKeyDown}
-                          className="w-full h-10 px-3 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600 text-textColor font-medium flex items-center justify-between cursor-pointer"
+                          className="w-full h-10 px-3 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus-within:border-green-600 focus-within:ring-1 focus-within:ring-green-600 text-textColor font-medium flex items-center justify-between cursor-pointer"
                         >
                           <span className="truncate">{routeSectionDisplayValue}</span>
                           <LuChevronDown className="text-gray-400 text-base" />
@@ -1251,9 +1287,9 @@ const NotificationPage = () => {
                                       setIsDropdownOpen(false);
                                       setDropdownSearch('');
                                     }}
-                                    className={`w-full text-left px-3 py-2 text-xs hover:bg-blue-50/50 transition-colors font-medium ${
+                                    className={`w-full text-left px-3 py-2 text-xs hover:bg-green-50/50 transition-colors font-medium ${
                                       formData.routeSection === p.id 
-                                        ? 'bg-blue-50 text-blue-600' 
+                                        ? 'bg-green-50 text-green-600' 
                                         : activeRouteIndex === index 
                                           ? 'bg-gray-50 text-textColor'
                                           : 'text-textColor'
@@ -1283,7 +1319,7 @@ const NotificationPage = () => {
                         required
                         value={formData.category}
                         onChange={(e) => setFormData(prev => ({ ...prev, category: e.target.value }))}
-                        className="h-10 px-3 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 text-textColor font-medium cursor-pointer"
+                        className="h-10 px-3 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:border-green-600 focus:ring-1 focus:ring-green-600 text-textColor font-medium cursor-pointer"
                       >
                         {categories.map((c) => (
                           <option key={c} value={c}>{c}</option>
@@ -1302,7 +1338,7 @@ const NotificationPage = () => {
                         value={formData.subSection}
                         onChange={handlePagesChange}
                         placeholder="Enter Page Number(s)"
-                        className="h-10 px-3 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 text-textColor font-medium"
+                        className="h-10 px-3 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:border-green-600 focus:ring-1 focus:ring-green-600 text-textColor font-medium"
                       />
                     </div>
                   </div>
@@ -1324,7 +1360,7 @@ const NotificationPage = () => {
                                 name="priorityRadio"
                                 checked={isChecked}
                                 onChange={() => setFormData(prev => ({ ...prev, priority: p }))}
-                                className="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500 focus:ring-1 cursor-pointer"
+                                className="w-4 h-4 text-green-600 border-gray-300 focus:ring-green-500 focus:ring-1 cursor-pointer"
                               />
                               {p}
                             </label>
@@ -1343,7 +1379,7 @@ const NotificationPage = () => {
                         required
                         value={formData.dueDate}
                         onChange={(e) => setFormData(prev => ({ ...prev, dueDate: e.target.value }))}
-                        className="h-10 px-3 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 text-textColor font-semibold"
+                        className="h-10 px-3 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:border-green-600 focus:ring-1 focus:ring-green-600 text-textColor font-semibold"
                       />
                     </div>
                   </div>
@@ -1358,7 +1394,7 @@ const NotificationPage = () => {
                       value={formData.remarks}
                       onChange={(e) => setFormData(prev => ({ ...prev, remarks: e.target.value }))}
                       placeholder="Please complete the rating for the HO process images. Ensure accuracy and submit before the due date."
-                      className="h-20 p-3.5 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 text-textColor placeholder-gray-400 transition-colors resize-none"
+                      className="h-20 p-3.5 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:border-green-600 focus:ring-1 focus:ring-green-600 text-textColor placeholder-gray-400 transition-colors resize-none"
                     />
                   </div>
                 </div>
@@ -1389,14 +1425,14 @@ const NotificationPage = () => {
                   {editingAssignmentId ? (
                     <button
                       type="submit"
-                      className="px-6 h-10 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-bold shadow-sm transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer"
+                      className="px-6 h-10 bg-green-600 hover:bg-green-700 text-white rounded-lg text-sm font-bold shadow-sm transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer"
                     >
                       Update Assignment
                     </button>
                   ) : (
                     <button
                       type="submit"
-                      className="px-6 h-10 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-bold shadow-sm transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer"
+                      className="px-6 h-10 bg-green-600 hover:bg-green-700 text-white rounded-lg text-sm font-bold shadow-sm transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer"
                     >
                       <LuSend className="text-sm" />
                       Assign Work
@@ -1415,7 +1451,7 @@ const NotificationPage = () => {
               <a
                 href="#"
                 onClick={(e) => e.preventDefault()}
-                className="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1 transition-colors"
+                className="text-xs font-bold text-green-600 hover:text-green-700 flex items-center gap-1 transition-colors"
               >
                 View All Assignments <span className="text-[10px]">&gt;</span>
               </a>
@@ -1446,7 +1482,7 @@ const NotificationPage = () => {
                         id={item.id}
                         className={`hover:bg-gray-50/30 transition-colors duration-500 ${
                           editingAssignmentId === item.id
-                            ? 'bg-blue-50/80 border-l-[3px] border-l-blue-600 border-y border-y-blue-100/50'
+                            ? 'bg-green-50/80 border-l-[3px] border-l-green-600 border-y border-y-green-100/50'
                             : item.status === 'Completed'
                               ? 'bg-green-50/20'
                               : index % 2 === 0
@@ -1481,7 +1517,7 @@ const NotificationPage = () => {
                             item.status === 'Completed'
                               ? 'bg-emerald-50 text-emerald-600 border-emerald-100'
                               : item.status === 'In Progress'
-                                ? 'bg-blue-50 text-blue-600 border-blue-100'
+                                ? 'bg-green-50 text-green-600 border-green-100'
                                 : item.status === 'Pending'
                                   ? 'bg-amber-50 text-amber-600 border-amber-100'
                                   : 'bg-purple-50 text-purple-600 border-purple-100' // Assigned badge color
@@ -1503,7 +1539,7 @@ const NotificationPage = () => {
                             <button
                               type="button"
                               onClick={() => setActiveTimelineAssignment(item)}
-                              className="w-7 h-7 rounded-full border border-blue-100 bg-blue-50/50 hover:bg-blue-100 text-blue-600 flex items-center justify-center transition-colors cursor-pointer"
+                              className="w-7 h-7 rounded-full border border-green-100 bg-green-50/50 hover:bg-green-100 text-green-600 flex items-center justify-center transition-colors cursor-pointer"
                               title="View Assignment Details"
                             >
                               <LuEye className="text-xs" />
@@ -1527,7 +1563,7 @@ const NotificationPage = () => {
                                   setSelectedUserId(associatedUser.id || associatedUser.email);
                                 }
                               }}
-                              className="w-7 h-7 rounded-full border border-blue-100 bg-blue-50/50 hover:bg-blue-100 text-blue-600 flex items-center justify-center transition-colors cursor-pointer"
+                              className="w-7 h-7 rounded-full border border-green-100 bg-green-50/50 hover:bg-green-100 text-green-600 flex items-center justify-center transition-colors cursor-pointer"
                               title="Edit Assignment"
                             >
                               <LuPen className="text-xs" />
@@ -1618,7 +1654,7 @@ const NotificationPage = () => {
                     duplicateError.status === 'Completed'
                       ? 'bg-emerald-50 text-emerald-600 border-emerald-100'
                       : duplicateError.status === 'In Progress'
-                        ? 'bg-blue-50 text-blue-600 border-blue-100'
+                        ? 'bg-green-50 text-green-600 border-green-100'
                         : duplicateError.status === 'Pending'
                           ? 'bg-amber-50 text-amber-600 border-amber-100'
                           : 'bg-purple-50 text-purple-600 border-purple-100'
@@ -1651,7 +1687,7 @@ const NotificationPage = () => {
                     }, 2000);
                   }
                 }}
-                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition-all shadow-sm cursor-pointer"
+                className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg text-xs font-bold transition-all shadow-sm cursor-pointer"
               >
                 View Existing Assignment
               </button>
@@ -1729,7 +1765,7 @@ const NotificationPage = () => {
                           isCompleted 
                             ? 'border-emerald-500 text-emerald-500' 
                             : isAssigned 
-                              ? 'border-blue-500 text-blue-500'
+                              ? 'border-green-500 text-green-500'
                               : isOpened
                                 ? 'border-amber-500 text-amber-500'
                                 : 'border-purple-500 text-purple-500'
@@ -1802,7 +1838,7 @@ const NotificationPage = () => {
                       type="button"
                       onClick={() => setIsBulkProjOpen(!isBulkProjOpen)}
                       onKeyDown={handleBulkProjKeyDown}
-                      className="w-full h-10 px-3 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600 text-textColor font-medium flex items-center justify-between cursor-pointer"
+                      className="w-full h-10 px-3 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus-within:border-green-600 focus-within:ring-1 focus-within:ring-green-600 text-textColor font-medium flex items-center justify-between cursor-pointer"
                     >
                       <span className="truncate">{bulkFormData.roadProject || 'Select Project'}</span>
                       <LuChevronDown className="text-gray-400 text-base" />
@@ -1835,9 +1871,9 @@ const NotificationPage = () => {
                                 setIsBulkProjOpen(false);
                                 setBulkProjSearch('');
                               }}
-                              className={`w-full text-left px-3 py-2 text-xs hover:bg-blue-50/50 transition-colors font-medium ${
+                              className={`w-full text-left px-3 py-2 text-xs hover:bg-green-50/50 transition-colors font-medium ${
                                 bulkFormData.roadProject === project 
-                                  ? 'bg-blue-50 text-blue-600 font-bold' 
+                                  ? 'bg-green-50 text-green-600 font-bold' 
                                   : bulkProjActiveIndex === index 
                                     ? 'bg-gray-50 text-textColor'
                                     : 'text-textColor'
@@ -1862,7 +1898,7 @@ const NotificationPage = () => {
                       type="button"
                       onClick={() => setIsBulkRouteOpen(!isBulkRouteOpen)}
                       onKeyDown={handleBulkRouteKeyDown}
-                      className="w-full h-10 px-3 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600 text-textColor font-medium flex items-center justify-between cursor-pointer"
+                      className="w-full h-10 px-3 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus-within:border-green-600 focus-within:ring-1 focus-within:ring-green-600 text-textColor font-medium flex items-center justify-between cursor-pointer"
                     >
                       <span className="truncate">{bulkRouteDisplayValue}</span>
                       <LuChevronDown className="text-gray-400 text-base" />
@@ -1895,9 +1931,9 @@ const NotificationPage = () => {
                                 setIsBulkRouteOpen(false);
                                 setBulkRouteSearch('');
                               }}
-                              className={`w-full text-left px-3 py-2 text-xs hover:bg-blue-50/50 transition-colors font-medium ${
+                              className={`w-full text-left px-3 py-2 text-xs hover:bg-green-50/50 transition-colors font-medium ${
                                 bulkFormData.routeSection === p.id 
-                                  ? 'bg-blue-50 text-blue-600 font-bold' 
+                                  ? 'bg-green-50 text-green-600 font-bold' 
                                   : bulkRouteActiveIndex === index 
                                     ? 'bg-gray-50 text-textColor'
                                     : 'text-textColor'
@@ -1923,7 +1959,7 @@ const NotificationPage = () => {
                     required
                     value={bulkFormData.category}
                     onChange={(e) => setBulkFormData(prev => ({ ...prev, category: e.target.value }))}
-                    className="h-10 px-3 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 text-textColor font-medium cursor-pointer"
+                    className="h-10 px-3 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:border-green-600 focus:ring-1 focus:ring-green-600 text-textColor font-medium cursor-pointer"
                   >
                     {categories.map((c) => (
                       <option key={c} value={c}>{c}</option>
@@ -1943,7 +1979,7 @@ const NotificationPage = () => {
                     placeholder="Enter total pages (e.g. 100)"
                     value={bulkFormData.totalPages}
                     onChange={(e) => setBulkFormData(prev => ({ ...prev, totalPages: e.target.value }))}
-                    className="h-10 px-3 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 text-textColor font-medium"
+                    className="h-10 px-3 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:border-green-600 focus:ring-1 focus:ring-green-600 text-textColor font-medium"
                   />
                 </div>
               </div>
@@ -1955,7 +1991,7 @@ const NotificationPage = () => {
                   id="autoSplitPagesCheck"
                   checked={bulkFormData.autoSplit}
                   onChange={(e) => setBulkFormData(prev => ({ ...prev, autoSplit: e.target.checked }))}
-                  className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
+                  className="w-4 h-4 text-green-600 border-gray-300 rounded focus:ring-green-500 cursor-pointer"
                 />
                 <label htmlFor="autoSplitPagesCheck" className="text-xs font-bold text-textColor cursor-pointer select-none">
                   Auto Split Pages Equally
@@ -1971,7 +2007,7 @@ const NotificationPage = () => {
                   <button
                     type="button"
                     onClick={handleSelectAllBulkUsers}
-                    className="text-[10px] font-bold text-blue-600 hover:text-blue-700 transition-colors"
+                    className="text-[10px] font-bold text-green-600 hover:text-green-700 transition-colors"
                   >
                     {bulkFormData.selectedUserIds.length === activeBulkUsers.length ? 'Deselect All' : 'Select All Active'}
                   </button>
@@ -1999,7 +2035,7 @@ const NotificationPage = () => {
                             type="checkbox"
                             checked={isChecked}
                             onChange={() => {}} // handled by click
-                            className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 pointer-events-none"
+                            className="w-4 h-4 text-green-600 border-gray-300 rounded focus:ring-green-500 pointer-events-none"
                           />
                         </div>
                       );
@@ -2026,7 +2062,7 @@ const NotificationPage = () => {
                         {bulkPreviewList.map((item, idx) => (
                           <tr key={idx} className="hover:bg-gray-50/50">
                             <td className="py-2 px-3 font-medium text-gray-700">{item.user.name}</td>
-                            <td className="py-2 px-3 font-semibold text-blue-600 bg-blue-50/20">{item.range}</td>
+                            <td className="py-2 px-3 font-semibold text-green-600 bg-green-50/20">{item.range}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -2047,7 +2083,7 @@ const NotificationPage = () => {
                 <button
                   type="submit"
                   disabled={selectedBulkUsers.length === 0 || totalPagesNum <= 0}
-                  className="px-6 h-10 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-bold shadow-sm transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer"
+                  className="px-6 h-10 bg-green-600 hover:bg-green-700 text-white rounded-lg text-sm font-bold shadow-sm transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer"
                 >
                   Assign Work
                 </button>

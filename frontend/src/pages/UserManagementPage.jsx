@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
 import { 
@@ -15,6 +16,7 @@ import {
 } from 'react-icons/lu';
 
 const UserManagementPage = () => {
+  const navigate = useNavigate();
   const [activePageTab, setActivePageTab] = useState('all-users'); // 'all-users' or 'add-user'
   
   // React state for storing created users locally, initialized from localStorage
@@ -299,7 +301,7 @@ const UserManagementPage = () => {
   ).length;
 
   const stats = [
-    { label: 'Total Users', value: totalUsers.toString(), icon: LuUsers, color: 'text-blue-600 bg-blue-50 border-blue-100' },
+    { label: 'Total Users', value: totalUsers.toString(), icon: LuUsers, color: 'text-green-600 bg-green-50 border-green-100' },
     { label: 'Active Users', value: activeUsers.toString(), icon: LuUserCheck, color: 'text-green-600 bg-green-50 border-green-100' },
     { label: 'Inactive Users', value: inactiveUsers.toString(), icon: LuUserX, color: 'text-red-600 bg-red-50 border-red-100' },
     { label: 'Administrators', value: administrators.toString(), icon: LuShield, color: 'text-purple-600 bg-purple-50 border-purple-100' }
@@ -408,13 +410,13 @@ const UserManagementPage = () => {
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 border-b border-borderColor bg-white">
                   {/* Left Side: Large rounded search bar */}
                   <div className="relative flex-1 max-w-md group">
-                    <LuSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg group-focus-within:text-blue-600 transition-colors" />
+                    <LuSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg group-focus-within:text-green-600 transition-colors" />
                     <input
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search by Name, Username, Email or Mobile Number..."
-                      className="w-full pl-11 pr-4 h-[40px] border border-borderColor rounded-full text-sm bg-gray-50 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 shadow-sm transition-all duration-200 text-textColor placeholder-gray-400"
+                      className="w-full pl-11 pr-4 h-[40px] border border-borderColor rounded-full text-sm bg-gray-50 focus:bg-white focus:outline-none focus:border-green-600 focus:ring-1 focus:ring-green-600 shadow-sm transition-all duration-200 text-textColor placeholder-gray-400"
                     />
                   </div>
 
@@ -423,7 +425,7 @@ const UserManagementPage = () => {
                     <select
                       value={roleFilter}
                       onChange={(e) => setRoleFilter(e.target.value)}
-                      className="border border-borderColor rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 text-gray-700 font-medium cursor-pointer shadow-sm transition-all duration-200"
+                      className="border border-borderColor rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:border-green-600 focus:ring-1 focus:ring-green-600 text-gray-700 font-medium cursor-pointer shadow-sm transition-all duration-200"
                     >
                       <option value="">Role: All</option>
                       <option value="Administrator">Administrator</option>
@@ -433,7 +435,7 @@ const UserManagementPage = () => {
                     <select
                       value={statusFilter}
                       onChange={(e) => setStatusFilter(e.target.value)}
-                      className="border border-borderColor rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 text-gray-700 font-medium cursor-pointer shadow-sm transition-all duration-200"
+                      className="border border-borderColor rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:border-green-600 focus:ring-1 focus:ring-green-600 text-gray-700 font-medium cursor-pointer shadow-sm transition-all duration-200"
                     >
                       <option value="">Status: All</option>
                       <option value="Active">Active</option>
@@ -441,7 +443,7 @@ const UserManagementPage = () => {
                     </select>
                     <button
                       onClick={handleClearFilters}
-                      className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-muted hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-colors duration-200 border border-transparent hover:border-blue-100 shadow-sm cursor-pointer"
+                      className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-muted hover:text-green-600 hover:bg-green-50 rounded-xl transition-colors duration-200 border border-transparent hover:border-green-100 shadow-sm cursor-pointer"
                     >
                       <LuFilterX className="text-base" />
                       Clear Filters
@@ -472,7 +474,7 @@ const UserManagementPage = () => {
                         <tr className="bg-white">
                           <td colSpan={11} className="py-20 text-center">
                             <div className="flex flex-col items-center justify-center max-w-sm mx-auto">
-                              <div className="w-16 h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mb-4 border border-blue-100 shadow-sm">
+                              <div className="w-16 h-16 bg-green-50 text-green-600 rounded-full flex items-center justify-center mb-4 border border-green-100 shadow-sm">
                                 <LuUsers className="text-3xl" />
                               </div>
                               <h3 className="text-lg font-semibold text-textColor mb-1">No users found</h3>
@@ -486,7 +488,7 @@ const UserManagementPage = () => {
                         <tr className="bg-white">
                           <td colSpan={11} className="py-20 text-center">
                             <div className="flex flex-col items-center justify-center max-w-sm mx-auto">
-                              <div className="w-16 h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mb-4 border border-blue-100 shadow-sm animate-pulse">
+                              <div className="w-16 h-16 bg-green-50 text-green-600 rounded-full flex items-center justify-center mb-4 border border-green-100 shadow-sm animate-pulse">
                                 <LuUsers className="text-3xl" />
                               </div>
                               <h3 className="text-lg font-semibold text-textColor mb-1">No matching users found</h3>
@@ -511,7 +513,13 @@ const UserManagementPage = () => {
                               index % 2 === 0 ? 'bg-white' : 'bg-[#F4F8FB]'
                             }`}
                           >
-                            <td className="px-4 py-3.5 font-medium text-gray-700 whitespace-nowrap">{user.name}</td>
+                            <td 
+                              onClick={() => navigate(`/user-insights/${encodeURIComponent(user.name)}`)}
+                              className="px-4 py-3.5 font-semibold text-[#2563EB] hover:text-[#1d4ed8] hover:underline whitespace-nowrap cursor-pointer transition-colors duration-150"
+                              title={`View ${user.name}'s Insights`}
+                            >
+                              {user.name}
+                            </td>
                             <td className="px-4 py-3.5 text-gray-600 whitespace-nowrap">{user.username}</td>
                             <td className="px-4 py-3.5 text-gray-600 whitespace-nowrap">{user.manager}</td>
                             <td className="px-4 py-3.5 text-gray-600 whitespace-nowrap">{user.mobile}</td>
@@ -569,7 +577,7 @@ const UserManagementPage = () => {
             <div className="bg-white rounded-2xl border border-borderColor shadow-sm max-w-4xl p-6">
               {/* Section Header */}
               <div className="flex items-center gap-2.5 mb-6 pb-3 border-b border-gray-100">
-                <div className="w-6 h-6 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 shadow-sm shrink-0">
+                <div className="w-6 h-6 rounded-full bg-green-50 border border-green-100 flex items-center justify-center text-green-600 shadow-sm shrink-0">
                   <LuCheck className="text-xs font-bold" />
                 </div>
                 <h3 className="text-base font-bold text-textColor">
@@ -765,7 +773,7 @@ const UserManagementPage = () => {
 
                   <button
                     type="submit"
-                    className="px-6 h-[46px] bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-xl text-sm font-semibold shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:shadow-sm"
+                    className="px-6 h-[46px] bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white rounded-xl text-sm font-semibold shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:shadow-sm"
                   >
                     {editingUserId ? 'Save Changes' : 'Create User'}
                   </button>

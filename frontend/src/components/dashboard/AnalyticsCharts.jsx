@@ -126,7 +126,7 @@ const AnalyticsCharts = () => {
             <PolarRadiusAxis angle={30} domain={[0, 150]} />
             <Radar name="State A" dataKey="A" stroke="#2563EB" fill="#2563EB" fillOpacity={0.4} />
             <Radar name="State B" dataKey="B" stroke="#22C55E" fill="#22C55E" fillOpacity={0.4} />
-            <Legend />
+            <Legend wrapperStyle={{ paddingTop: '20px' }} />
           </RadarChart>
         </ResponsiveContainer>
       </ChartCard>

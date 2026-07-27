@@ -62,7 +62,7 @@ const ProjectMap = ({ project, coordinates }) => {
 
   return (
     <div className="w-full h-[400px] rounded-xl overflow-hidden border border-borderColor shadow-sm relative z-0">
-      <MapContainer center={center} zoom={13} scrollWheelZoom={false} className="w-full h-full">
+      <MapContainer center={center} zoom={13} minZoom={5} scrollWheelZoom={true} className="w-full h-full">
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { MdFullscreen, MdClose, MdZoomIn, MdZoomOut, MdRotateRight, MdRotateLeft, MdChevronLeft, MdChevronRight } from 'react-icons/md';
 import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
 
-const ImageCarousel = ({ images = [], activeIndex, onIndexChange, isEditMode = false, onEscape }) => {
+const ImageCarousel = ({ images = [], activeIndex, onIndexChange, isEditMode = false, baseChainage, onEscape }) => {
   const currentIndex = activeIndex !== undefined ? activeIndex : Math.max(0, Math.min(1, images.length - 1));
   const [fullScreenIndex, setFullScreenIndex] = useState(null);
   
@@ -146,6 +146,17 @@ const ImageCarousel = ({ images = [], activeIndex, onIndexChange, isEditMode = f
                   transition={{ duration: 0.45, ease: "easeOut" }}
                   className="absolute w-[85%] sm:w-[65%] md:w-[60%] aspect-video bg-white rounded-[24px] border border-gray-200 shadow-[0_16px_50px_rgba(0,0,0,0.12)] group"
                 >
+                  {/* Chainage Display Above Image */}
+                  <div className="absolute -top-10 left-1/2 -translate-x-1/2 text-gray-800 font-bold text-lg whitespace-nowrap z-50 transition-opacity">
+                    {baseChainage ? (
+                      (() => {
+                        const centerIdx = Math.floor(images.length / 2);
+                        const offset = index - centerIdx;
+                        return offset === 0 ? baseChainage : (parseFloat(baseChainage) + offset * 0.01).toFixed(2);
+                      })()
+                    ) : ''}
+                  </div>
+
                   <div 
                     className="w-full h-full overflow-hidden rounded-[24px] cursor-pointer relative"
                     onClick={() => {
@@ -190,7 +201,7 @@ const ImageCarousel = ({ images = [], activeIndex, onIndexChange, isEditMode = f
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-sm"
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/95 backdrop-blur-sm"
           >
             <TransformWrapper
               key={fullScreenIndex}
@@ -204,7 +215,7 @@ const ImageCarousel = ({ images = [], activeIndex, onIndexChange, isEditMode = f
               {({ zoomIn, zoomOut, resetTransform }) => (
                 <>
                   {/* Top Right Controls */}
-                  <div className="absolute top-6 right-6 z-50 flex flex-col gap-3">
+                  <div className="absolute top-12 right-6 z-50 flex flex-col gap-3">
                     <button 
                       onClick={(e) => { e.stopPropagation(); zoomIn(0.1); }}
                       className="w-12 h-12 bg-[#4CAF50] text-white rounded-full flex items-center justify-center shadow-lg hover:bg-[#45a049] hover:scale-105 transition-all text-2xl"
