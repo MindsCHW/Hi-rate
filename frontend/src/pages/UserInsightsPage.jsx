@@ -972,8 +972,8 @@ const ActivityTimelineCard = ({
                 <span className="text-[9px] text-gray-400 font-bold uppercase">{dayAct.weekday}</span>
                 <span
                   className={`w-2.5 h-2.5 rounded-full mt-1 border transition-all duration-200 ${dayAct.hasActivity
-                      ? 'bg-primary border-green-500 shadow-[0_0_8px_rgba(92,184,92,0.4)] scale-110'
-                      : 'bg-gray-300 border-gray-400/20'
+                    ? 'bg-primary border-green-500 shadow-[0_0_8px_rgba(92,184,92,0.4)] scale-110'
+                    : 'bg-gray-300 border-gray-400/20'
                     }`}
                 />
               </div>
@@ -2097,7 +2097,7 @@ const UserInsightsPage = () => {
             <span style="padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; ${badgeStyle}">
               ${statusVal}
             </span>
-          </td>
+          </td>  ,,lllofpopk
         </tr>
       `;
     }).join('');
