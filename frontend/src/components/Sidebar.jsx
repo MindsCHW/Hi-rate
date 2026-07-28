@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect, useRef } from 'react';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { cn } from '../utils/cn';
-import { MdStarRate, MdPerson, MdChevronLeft, MdChevronRight, MdClose, MdDashboard, MdContentCopy } from 'react-icons/md';
+import { MdStarRate, MdPerson, MdChevronLeft, MdChevronRight, MdClose, MdDashboard, MdContentCopy, MdCheck, MdNotifications, MdGroup } from 'react-icons/md';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const projectOptions = [
@@ -14,15 +14,36 @@ const projectOptions = [
 const Sidebar = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const selectedProject = searchParams.get('project');
   
-  // Sidebar collapsed by default on desktop
-  const [isCollapsed, setIsCollapsed] = useState(true);
+  // Sidebar collapsed by default on desktop, but persist user preference
+  const [isCollapsed, setIsCollapsed] = useState(() => {
+    const savedState = localStorage.getItem('hiRateSidebarCollapsed');
+    return savedState !== null ? JSON.parse(savedState) : true;
+  });
+
+  useEffect(() => {
+    localStorage.setItem('hiRateSidebarCollapsed', JSON.stringify(isCollapsed));
+  }, [isCollapsed]);
   
   // Mobile drawer state
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   // Dropdown menu state (opened on double click)
   const [openMenu, setOpenMenu] = useState(null);
+  const sidebarRef = useRef(null);
+
+  // Close openMenu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (sidebarRef.current && !sidebarRef.current.contains(event.target)) {
+        setOpenMenu(null);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   useEffect(() => {
     const handler = () => setIsMobileOpen(prev => !prev);
@@ -35,20 +56,61 @@ const Sidebar = () => {
     { name: 'Rating', icon: MdStarRate, path: '/rating' },
     { name: 'Role', icon: MdPerson, path: '/role' },
     { name: 'Clone Page', icon: MdContentCopy, path: '/demo' },
+    { name: 'Notifications', icon: MdNotifications, path: '/notifications' },
+    { name: 'Users', icon: MdGroup, path: '/users' },
   ];
+
+  // Helper to get active project from either query param or path
+  const getCurrentProject = () => {
+    const fromQuery = searchParams.get('project');
+    if (fromQuery) return fromQuery.toUpperCase();
+    
+    const pathParts = location.pathname.split('/');
+    if (pathParts.length >= 3 && pathParts[1] === 'rating') {
+      return pathParts[2].toUpperCase();
+    }
+    return null;
+  };
+
+  const activeProject = getCurrentProject();
 
   const handleNav = (path, proj) => {
     if (proj) {
-      navigate(`${path}?project=${proj}`);
+      if (path === '/rating') navigate(`${path}/${proj}`);
+      else navigate(`${path}?project=${proj}`);
     } else {
+      // Always navigate to the root of the tab (home page for that tab)
       navigate(path);
     }
     setIsMobileOpen(false); // Close mobile drawer after navigation
   };
 
+  const clickTimeout = useRef(null);
+
+  const handleSidebarClick = (item) => {
+    const isDashboard = item.name === 'Dashboard';
+    
+    if (isDashboard) {
+      if (clickTimeout.current) {
+        // Double click detected
+        clearTimeout(clickTimeout.current);
+        clickTimeout.current = null;
+        setOpenMenu(prev => prev === item.name ? null : item.name);
+      } else {
+        // First click
+        clickTimeout.current = setTimeout(() => {
+          clickTimeout.current = null;
+          handleNav(item.path);
+        }, 250); // 250ms delay to wait for second click
+      }
+    } else {
+      handleNav(item.path);
+    }
+  };
+
   // The actual Sidebar content component to render for both Desktop and Mobile
   const renderSidebarContent = (isMobile) => (
-    <div className={cn(
+    <div ref={sidebarRef} className={cn(
       "bg-white rounded-[20px] border border-green-500/30 shadow-[0_4px_24px_rgb(0,0,0,0.06)] flex flex-col relative transition-all duration-300",
       isMobile ? "w-64 h-full" : isCollapsed ? "w-[84px] h-[calc(100vh-80px)]" : "w-64 h-[calc(100vh-80px)]"
     )}>
@@ -88,13 +150,7 @@ const Sidebar = () => {
                 className="relative"
               >
                 <button
-                  onClick={() => handleNav(item.path)}
-                  onDoubleClick={(e) => {
-                    if (isDashboard) {
-                      e.preventDefault();
-                      setOpenMenu(prev => prev === item.name ? null : item.name);
-                    }
-                  }}
+                  onClick={() => handleSidebarClick(item)}
                   className={cn(
                     "flex w-full items-center gap-3.5 px-3 py-3 rounded-[12px] text-sm font-medium transition-all duration-300 border",
                     isActive 
@@ -136,21 +192,29 @@ const Sidebar = () => {
                           <MdClose className="text-sm" />
                         </button>
                       </div>
-                      <div className="max-h-[300px] overflow-y-auto custom-dropdown-scrollbar py-1.5 flex flex-col">
-                        {projectOptions.map(proj => (
-                          <button 
-                            key={proj} 
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleNav(item.path, proj);
-                              setOpenMenu(null);
-                            }}
-                            className="text-left px-4 py-2 text-sm text-gray-600 hover:text-green-600 hover:bg-green-50/50 transition-colors relative group"
-                          >
-                            <span className="relative z-10">{proj}</span>
-                            <div className="absolute inset-0 bg-green-50 opacity-0 group-hover:opacity-100 transition-opacity" />
-                          </button>
-                        ))}
+                      <div className="max-h-[300px] overflow-y-auto custom-dropdown-scrollbar py-1.5 flex flex-col px-2 gap-1">
+                        {projectOptions.map(proj => {
+                          const isSelected = activeProject === proj;
+                          return (
+                            <button 
+                              key={proj} 
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleNav(item.path, proj);
+                                setOpenMenu(null);
+                              }}
+                              className={cn(
+                                "flex items-center justify-between px-3 py-2 text-sm transition-all duration-200 rounded-md relative group",
+                                isSelected 
+                                  ? "bg-[#5cb85c] text-[#fcefb4] font-medium shadow-sm" 
+                                  : "text-gray-800 hover:text-green-700 hover:bg-green-50 font-medium"
+                              )}
+                            >
+                              <span className="relative z-10">{proj}</span>
+                              {isSelected && <MdCheck className="text-lg text-[#fcefb4]" />}
+                            </button>
+                          );
+                        })}
                       </div>
                     </motion.div>
                   )}
@@ -170,7 +234,7 @@ const Sidebar = () => {
         initial={false}
         animate={{ width: isCollapsed ? 100 : 272 }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
-        className="shrink-0 hidden md:flex items-center justify-center pl-4 pr-1 relative"
+        className="shrink-0 hidden md:flex items-center justify-center pl-4 pr-1 relative z-[999]"
       >
         {renderSidebarContent(false)}
       </motion.div>

@@ -1,0 +1,320 @@
+.animated-delivery-btn {
+  position: relative;
+  width: 240px;
+  height: 63px;
+  border-radius: 9999px;
+  background-color: #1F2937;
+  color: white;
+  border: none;
+  cursor: pointer;
+  overflow: hidden;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: background-color 0.4s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.animated-delivery-btn.state-success {
+  background-color: #22C55E;
+}
+
+.animated-delivery-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.animated-delivery-btn:active:not(:disabled), .animated-delivery-btn.is-animating {
+  transform: scale(0.96);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.animated-delivery-btn:disabled {
+  cursor: not-allowed;
+}
+
+.delivery-content {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.delivery-text-default, .delivery-text-success {
+  position: absolute;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.delivery-text-default {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delivery-text-success {
+  opacity: 0;
+  transform: translateY(20px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.delivery-text-success svg {
+  transform: scale(0.4) rotate(-45deg);
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: 0.2s;
+}
+
+.is-animating .delivery-text-default {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.state-success .delivery-text-success {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.state-success .delivery-text-success svg {
+  transform: scale(1) rotate(0deg);
+}
+
+/* Road */
+.delivery-road {
+  position: absolute;
+  bottom: 12px;
+  left: 10%;
+  width: 80%;
+  height: 4px;
+  background: #374151;
+  border-radius: 2px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+  overflow: hidden;
+}
+
+.delivery-road::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 0;
+  width: 200%;
+  height: 2px;
+  background-image: linear-gradient(90deg, transparent 0%, transparent 50%, white 50%, white 100%);
+  background-size: 20px 10px;
+  animation: roadMove 0.4s linear infinite;
+}
+
+.state-driving-in .delivery-road,
+.state-loading .delivery-road,
+.state-driving-out .delivery-road {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.state-loading .delivery-road::after {
+  animation-play-state: paused;
+}
+
+/* Truck */
+.delivery-truck {
+  position: absolute;
+  right: -80px;
+  bottom: 15px;
+  width: 48px;
+  height: 28px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+}
+
+.state-driving-in .delivery-truck {
+  animation: truckDriveIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards, truckBounce 0.2s linear infinite;
+}
+
+.state-loading .delivery-truck {
+  right: 50%;
+  transform: translateX(50%);
+  opacity: 1;
+  animation: truckIdle 1s ease-in-out infinite alternate;
+}
+
+.state-driving-out .delivery-truck {
+  animation: truckDriveOut 1s cubic-bezier(0.5, 0, 0.8, 0.2) forwards, truckBounce 0.2s linear infinite;
+}
+
+/* Truck body faces left */
+.truck-body {
+  width: 100%;
+  height: 22px;
+  background: white;
+  border-radius: 10px 4px 4px 4px;
+  position: relative;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.truck-window {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 12px;
+  height: 10px;
+  background: #9CA3AF;
+  border-radius: 6px 2px 2px 2px;
+}
+
+.truck-wheels {
+  display: flex;
+  justify-content: space-between;
+  width: 38px;
+  margin-left: 5px;
+  margin-top: -3px;
+  z-index: 1;
+}
+
+.wheel {
+  width: 12px;
+  height: 12px;
+  background: #111827;
+  border-radius: 50%;
+  border: 2px solid #E5E7EB;
+  animation: wheelSpin 0.4s linear infinite;
+}
+
+.state-loading .wheel {
+  animation-play-state: paused;
+}
+
+/* Document Stack */
+.document-stack {
+  position: absolute;
+  bottom: 12px;
+  right: calc(50% - 35px);
+  width: 20px;
+  height: 24px;
+  opacity: 0;
+  z-index: 0;
+}
+
+.document {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 18px;
+  height: 22px;
+  background: #ffffff;
+  border: 1px solid #E5E7EB;
+  border-radius: 2px;
+  box-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  padding: 3px 2px;
+  gap: 2px;
+  opacity: 0;
+  transform-origin: bottom center;
+}
+
+.doc-header {
+  width: 100%;
+  height: 3px;
+  background: #3B82F6;
+  border-radius: 1px;
+}
+
+.doc-line {
+  width: 100%;
+  height: 2px;
+  background: #D1D5DB;
+  border-radius: 1px;
+}
+
+.doc-line.short {
+  width: 60%;
+}
+
+.state-loading .document-stack {
+  opacity: 1;
+}
+
+.state-loading .doc-1 {
+  animation: docThrowOut1 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.state-loading .doc-2 {
+  animation: docThrowOut2 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: 0.1s;
+}
+.state-loading .doc-3 {
+  animation: docThrowOut3 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: 0.2s;
+}
+/* Keyframes */
+@keyframes truckDriveIn {
+  0% {
+    right: -80px;
+    transform: translateX(50%);
+    opacity: 1;
+  }
+  100% {
+    right: 50%;
+    transform: translateX(50%);
+    opacity: 1;
+  }
+}
+
+@keyframes truckDriveOut {
+  0% {
+    right: 50%;
+    transform: translateX(50%);
+    opacity: 1;
+  }
+  100% {
+    right: 120%;
+    transform: translateX(50%);
+    opacity: 1;
+  }
+}
+
+@keyframes truckBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes truckIdle {
+  0% { transform: translateX(50%) translateY(0); }
+  100% { transform: translateX(50%) translateY(-1px); }
+}
+
+@keyframes wheelSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-360deg); } 
+}
+
+@keyframes roadMove {
+  0% { transform: translateX(-20px); }
+  100% { transform: translateX(0); } 
+}
+
+@keyframes docThrowOut1 {
+  0% { transform: translate(-30px, 5px) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(150px, -20px) rotate(45deg); opacity: 0; }
+}
+@keyframes docThrowOut2 {
+  0% { transform: translate(-30px, 5px) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(140px, -15px) rotate(60deg); opacity: 0; }
+}
+@keyframes docThrowOut3 {
+  0% { transform: translate(-30px, 5px) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(160px, -10px) rotate(30deg); opacity: 0; }
+}

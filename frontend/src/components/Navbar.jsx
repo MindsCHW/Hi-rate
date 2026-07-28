@@ -8,8 +8,21 @@ import CustomDropdown from './common/CustomDropdown';
 
 const Navbar = () => {
   const [project, setProject] = React.useState('');
+  const [showProfileMenu, setShowProfileMenu] = React.useState(false);
+  const profileMenuRef = React.useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
+  
+  // Close profile menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (profileMenuRef.current && !profileMenuRef.current.contains(event.target)) {
+        setShowProfileMenu(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
   
   const projectOptions = [
     { label: 'ADTPL', value: 'ADTPL' },
@@ -61,7 +74,7 @@ const Navbar = () => {
   };
 
   return (
-    <header className="h-[60px] bg-white border-b border-borderColor flex items-center justify-between px-4 shrink-0">
+    <header className="h-[60px] bg-white border-b border-borderColor flex items-center justify-between px-4 shrink-0 relative z-[1000]">
       <div className="flex items-center gap-4">
         <button 
           onClick={() => window.dispatchEvent(new Event('toggle-mobile-sidebar'))}
@@ -89,9 +102,33 @@ const Navbar = () => {
         <button className="text-green-800 hover:text-green-700 transition-colors" title="Download App">
           <MdCloudDownload className="text-3xl" />
         </button>
-        <button className="text-green-800 hover:text-green-700 transition-colors" title="Profile">
-          <MdAccountCircle className="text-3xl" />
-        </button>
+        <div className="relative" ref={profileMenuRef}>
+          <button 
+            className="text-green-800 hover:text-green-700 transition-colors flex items-center" 
+            title="Profile"
+            onClick={() => setShowProfileMenu(!showProfileMenu)}
+          >
+            <MdAccountCircle className="text-3xl" />
+          </button>
+          
+          {showProfileMenu && (
+            <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-100 py-1 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+              <div className="px-4 py-2 border-b border-gray-100">
+                <p className="text-sm font-semibold text-gray-800">Admin User</p>
+                <p className="text-xs text-gray-500">Administrator</p>
+              </div>
+              <button
+                onClick={() => {
+                  setShowProfileMenu(false);
+                  navigate('/login');
+                }}
+                className="w-full text-left px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 transition-colors"
+              >
+                Sign Out
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );

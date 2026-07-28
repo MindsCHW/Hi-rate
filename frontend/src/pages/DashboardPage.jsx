@@ -110,7 +110,7 @@ const DashboardPage = () => {
               <>
                 <div className="flex items-center justify-between mb-2">
                   <h2 className="text-gray-800 font-bold text-xl tracking-wide flex items-center gap-2">
-                    Project Overview: <span className="text-primary bg-blue-50 px-3 py-1 rounded-md">{selectedProject}</span>
+                    Project Overview: <span className="text-[#5cb85c] bg-green-50 border border-green-200 px-3 py-1 rounded-md">{selectedProject}</span>
                   </h2>
                 </div>
 
@@ -121,7 +121,7 @@ const DashboardPage = () => {
                   <div className="p-5 bg-white border border-borderColor rounded-xl shadow-sm mb-6">
                     <div className="flex items-center justify-between mb-4">
                       <h2 className="text-gray-700 font-bold text-base tracking-wide uppercase">
-                        Interactive Map: <span className="text-primary">{selectedProject}</span>
+                        Interactive Map: <span className="text-[#5cb85c]">{selectedProject}</span>
                       </h2>
                     </div>
                     <ProjectMap project={selectedProject} coordinates={coordinates} />

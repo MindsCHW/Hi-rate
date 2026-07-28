@@ -83,7 +83,7 @@ const CustomDropdown = ({
 
   return (
     <div 
-      className={`relative w-full ${className}`} 
+      className={`relative ${/(^|\s)w-/.test(className) ? '' : 'w-full'} ${className}`.trim()} 
       ref={dropdownRef}
       onKeyDown={handleKeyDown}
       tabIndex={disabled ? -1 : 0}

@@ -120,13 +120,13 @@ const AnalyticsCharts = () => {
 
       <ChartCard title="Rating Comparison" delay={0.8}>
         <ResponsiveContainer width="100%" height="100%">
-          <RadarChart cx="50%" cy="50%" outerRadius="80%" data={radarData}>
+          <RadarChart cx="50%" cy="42%" outerRadius="80%" data={radarData}>
             <PolarGrid />
             <PolarAngleAxis dataKey="subject" />
             <PolarRadiusAxis angle={30} domain={[0, 150]} />
             <Radar name="State A" dataKey="A" stroke="#2563EB" fill="#2563EB" fillOpacity={0.4} />
             <Radar name="State B" dataKey="B" stroke="#22C55E" fill="#22C55E" fillOpacity={0.4} />
-            <Legend />
+            <Legend wrapperStyle={{ paddingTop: '20px' }} />
           </RadarChart>
         </ResponsiveContainer>
       </ChartCard>
