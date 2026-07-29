@@ -141,13 +141,16 @@ const Sidebar = () => {
         <ul className="flex flex-col gap-3">
           {menuItems.map((item) => {
             const Icon = item.icon;
-            const isActive = location.pathname.startsWith(item.path);
             const isDashboard = item.name === 'Dashboard';
+            // Dashboard is active if we are on /dashboard, /strip-chart, or /dpr-strip-chart
+            const isActive = isDashboard 
+              ? (location.pathname === '/dashboard' || location.pathname === '/strip-chart' || location.pathname === '/dpr-strip-chart')
+              : location.pathname.startsWith(item.path);
             
             return (
               <li 
                 key={item.path} 
-                className="relative"
+                className="relative flex flex-col"
               >
                 <button
                   onClick={() => handleSidebarClick(item)}
@@ -165,15 +168,113 @@ const Sidebar = () => {
                   
                   <span 
                     className={cn(
-                      "whitespace-nowrap transition-all duration-300 overflow-hidden text-left flex-1",
+                      "whitespace-nowrap transition-all duration-300 overflow-hidden text-left flex-1 flex items-center justify-between",
                       !isMobile && isCollapsed ? "opacity-0 w-0 max-w-0" : "opacity-100 w-auto max-w-[200px]"
                     )}
                   >
-                    {item.name}
+                    <span>{item.name}</span>
+                    {isDashboard && (
+                      <span className="text-[10px] ml-1.5 opacity-80 shrink-0">
+                        {isDashboardOpen ? '▲' : '▼'}
+                      </span>
+                    )}
                   </span>
                 </button>
 
-                {/* Double-Click Sub-Menu for Dashboard */}
+                {/* Inline Dropdown for Dashboard (when sidebar is expanded or on mobile) */}
+                {isDashboard && (!isCollapsed || isMobile) && (
+                  <AnimatePresence initial={false}>
+                    {isDashboardOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: "easeInOut" }}
+                        className="overflow-hidden flex flex-col pl-[42px] mt-1.5 gap-1"
+                      >
+                        <button
+                          onClick={() => handleNav('/strip-chart')}
+                          className={cn(
+                            "flex w-full items-center gap-2 px-3 py-2.5 rounded-[10px] text-xs font-semibold border transition-all duration-300 text-left",
+                            location.pathname === '/strip-chart'
+                              ? "bg-[#5cb85c] text-white border-transparent shadow-sm shadow-green-500/10"
+                              : "bg-transparent border-transparent text-gray-500 hover:bg-green-50 hover:text-green-600"
+                          )}
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-current shrink-0" />
+                          Strip Chart
+                        </button>
+                        <button
+                          onClick={() => handleNav('/dpr-strip-chart')}
+                          className={cn(
+                            "flex w-full items-center gap-2 px-3 py-2.5 rounded-[10px] text-xs font-semibold border transition-all duration-300 text-left",
+                            location.pathname === '/dpr-strip-chart'
+                              ? "bg-[#5cb85c] text-white border-transparent shadow-sm shadow-green-500/10"
+                              : "bg-transparent border-transparent text-gray-500 hover:bg-green-50 hover:text-green-600"
+                          )}
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-current shrink-0" />
+                          DPR Strip Chart
+                        </button>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                )}
+
+                {/* Floating Dropdown for Strip Chart (when sidebar is collapsed on desktop) */}
+                {isDashboard && isCollapsed && !isMobile && (
+                  <AnimatePresence>
+                    {isDashboardOpen && openMenu !== 'Dashboard' && (
+                      <motion.div
+                        initial={{ opacity: 0, x: -10, scale: 0.95 }}
+                        animate={{ opacity: 1, x: 0, scale: 1 }}
+                        exit={{ opacity: 0, x: -10, scale: 0.95 }}
+                        transition={{ duration: 0.2 }}
+                        className="absolute z-[100] w-48 bg-white border border-gray-100 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] overflow-hidden left-[calc(100%+16px)] top-0"
+                      >
+                        <div className="bg-gray-50/80 px-4 py-2 border-b border-gray-100">
+                          <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Dashboard</span>
+                        </div>
+                        <div className="p-1.5 flex flex-col gap-1">
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleNav('/strip-chart');
+                              setIsDashboardOpen(false);
+                            }}
+                            className={cn(
+                              "flex w-full items-center gap-2 px-3 py-2 rounded-[8px] text-xs font-semibold border transition-all duration-300 text-left",
+                              location.pathname === '/strip-chart'
+                                ? "bg-[#5cb85c] text-white border-transparent shadow-sm"
+                                : "bg-transparent border-transparent text-gray-500 hover:bg-green-50 hover:text-green-600"
+                            )}
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-current shrink-0" />
+                            Strip Chart
+                          </button>
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleNav('/dpr-strip-chart');
+                              setIsDashboardOpen(false);
+                            }}
+                            className={cn(
+                              "flex w-full items-center gap-2 px-3 py-2 rounded-[8px] text-xs font-semibold border transition-all duration-300 text-left",
+                              location.pathname === '/dpr-strip-chart'
+                                ? "bg-[#5cb85c] text-white border-transparent shadow-sm"
+                                : "bg-transparent border-transparent text-gray-500 hover:bg-green-50 hover:text-green-600"
+                            )}
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-current shrink-0" />
+                            DPR Strip Chart
+                          </button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                )}
+
+                {/* Double-Click Sub-Menu for Dashboard (Original Project Selector Dropdown) */}
                 <AnimatePresence>
                   {openMenu === 'Dashboard' && isDashboard && (
                     <motion.div

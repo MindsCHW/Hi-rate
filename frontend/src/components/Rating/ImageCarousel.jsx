@@ -146,6 +146,17 @@ const ImageCarousel = ({ images = [], activeIndex, onIndexChange, isEditMode = f
                   transition={{ duration: 0.45, ease: "easeOut" }}
                   className="absolute w-[85%] sm:w-[65%] md:w-[60%] aspect-video bg-white rounded-[24px] border border-gray-200 shadow-[0_16px_50px_rgba(0,0,0,0.12)] group"
                 >
+                  {/* Chainage Display Above Image */}
+                  <div className="absolute -top-10 left-1/2 -translate-x-1/2 text-gray-800 font-bold text-lg whitespace-nowrap z-50 transition-opacity">
+                    {baseChainage ? (
+                      (() => {
+                        const centerIdx = Math.floor(images.length / 2);
+                        const offset = index - centerIdx;
+                        return offset === 0 ? baseChainage : (parseFloat(baseChainage) + offset * 0.01).toFixed(2);
+                      })()
+                    ) : ''}
+                  </div>
+
                   <div 
                     className="w-full h-full overflow-hidden rounded-[24px] cursor-pointer relative"
                     onClick={() => {
