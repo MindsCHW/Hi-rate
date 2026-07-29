@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
+import CustomDropdown from '../components/common/CustomDropdown';
 import { 
   LuUsers, 
   LuUserCheck, 
@@ -16,7 +16,6 @@ import {
 } from 'react-icons/lu';
 
 const UserManagementPage = () => {
-  const navigate = useNavigate();
   const [activePageTab, setActivePageTab] = useState('all-users'); // 'all-users' or 'add-user'
   
   // React state for storing created users locally, initialized from localStorage
@@ -353,12 +352,12 @@ const UserManagementPage = () => {
                 }}
                 className={`group relative flex items-center gap-3 h-full px-5 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer shadow-sm ${
                   activePageTab === 'all-users'
-                    ? 'bg-[#2563EB] text-white border-none'
-                    : 'bg-white border border-borderColor border-l-4 border-l-[#2563EB] text-[#2563EB] hover:bg-[#EFF6FF] hover:-translate-y-0.5'
+                    ? 'bg-[#5cb85c] text-white border-none'
+                    : 'bg-white border border-borderColor border-l-4 border-l-[#5cb85c] text-[#5cb85c] hover:bg-[#f0fdf4] hover:-translate-y-0.5'
                 }`}
               >
                 <LuUsers className={`text-[20px] transition-colors duration-200 ${
-                  activePageTab === 'all-users' ? 'text-white' : 'text-[#2563EB]'
+                  activePageTab === 'all-users' ? 'text-white' : 'text-[#5cb85c]'
                 }`} />
                 <span>All Users</span>
               </button>
@@ -367,9 +366,9 @@ const UserManagementPage = () => {
               {activePageTab === 'all-users' && (
                 <button
                   onClick={() => setActivePageTab('add-user')}
-                  className="group flex items-center gap-2 h-[46px] px-[26px] bg-white border border-[#2563EB] text-[#2563EB] rounded-xl text-sm font-medium shadow-sm hover:shadow hover:-translate-y-0.5 hover:bg-[#2563EB] hover:text-white transition-all duration-200 cursor-pointer"
+                  className="group flex items-center gap-2 h-[46px] px-[26px] bg-white border border-[#5cb85c] text-[#5cb85c] rounded-xl text-sm font-medium shadow-sm hover:shadow hover:-translate-y-0.5 hover:bg-[#5cb85c] hover:text-white transition-all duration-200 cursor-pointer"
                 >
-                  <LuUserPlus className="text-[20px] text-[#2563EB] group-hover:text-white transition-colors duration-200" />
+                  <LuUserPlus className="text-[20px] text-[#5cb85c] group-hover:text-white transition-colors duration-200" />
                   <span>Add User</span>
                 </button>
               )}
@@ -422,25 +421,27 @@ const UserManagementPage = () => {
 
                   {/* Right Side: Dropdown filters */}
                   <div className="flex flex-wrap items-center gap-3">
-                    <select
+                    <CustomDropdown
                       value={roleFilter}
-                      onChange={(e) => setRoleFilter(e.target.value)}
-                      className="border border-borderColor rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:border-green-600 focus:ring-1 focus:ring-green-600 text-gray-700 font-medium cursor-pointer shadow-sm transition-all duration-200"
-                    >
-                      <option value="">Role: All</option>
-                      <option value="Administrator">Administrator</option>
-                      <option value="SPV">SPV</option>
-                      <option value="User">User</option>
-                    </select>
-                    <select
+                      onChange={setRoleFilter}
+                      options={[
+                        { label: 'Role: All', value: '' },
+                        { label: 'Administrator', value: 'Administrator' },
+                        { label: 'SPV', value: 'SPV' },
+                        { label: 'User', value: 'User' }
+                      ]}
+                      className="w-[150px]"
+                    />
+                    <CustomDropdown
                       value={statusFilter}
-                      onChange={(e) => setStatusFilter(e.target.value)}
-                      className="border border-borderColor rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:border-green-600 focus:ring-1 focus:ring-green-600 text-gray-700 font-medium cursor-pointer shadow-sm transition-all duration-200"
-                    >
-                      <option value="">Status: All</option>
-                      <option value="Active">Active</option>
-                      <option value="Inactive">Inactive</option>
-                    </select>
+                      onChange={setStatusFilter}
+                      options={[
+                        { label: 'Status: All', value: '' },
+                        { label: 'Active', value: 'Active' },
+                        { label: 'Inactive', value: 'Inactive' }
+                      ]}
+                      className="w-[140px]"
+                    />
                     <button
                       onClick={handleClearFilters}
                       className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-muted hover:text-green-600 hover:bg-green-50 rounded-xl transition-colors duration-200 border border-transparent hover:border-green-100 shadow-sm cursor-pointer"
@@ -513,13 +514,7 @@ const UserManagementPage = () => {
                               index % 2 === 0 ? 'bg-white' : 'bg-[#F4F8FB]'
                             }`}
                           >
-                            <td 
-                              onClick={() => navigate(`/user-insights/${encodeURIComponent(user.name)}`)}
-                              className="px-4 py-3.5 font-semibold text-[#2563EB] hover:text-[#1d4ed8] hover:underline whitespace-nowrap cursor-pointer transition-colors duration-150"
-                              title={`View ${user.name}'s Insights`}
-                            >
-                              {user.name}
-                            </td>
+                            <td className="px-4 py-3.5 font-medium text-gray-700 whitespace-nowrap">{user.name}</td>
                             <td className="px-4 py-3.5 text-gray-600 whitespace-nowrap">{user.username}</td>
                             <td className="px-4 py-3.5 text-gray-600 whitespace-nowrap">{user.manager}</td>
                             <td className="px-4 py-3.5 text-gray-600 whitespace-nowrap">{user.mobile}</td>
@@ -547,7 +542,7 @@ const UserManagementPage = () => {
                               <div className="flex items-center justify-center gap-2">
                                 <button
                                   onClick={() => handleEditClick(user)}
-                                  className="w-[40px] h-[40px] flex items-center justify-center bg-white border border-[#2563EB] text-[#2563EB] rounded-lg shadow-sm hover:bg-[#2563EB] hover:text-white transition-all duration-200 cursor-pointer"
+                                  className="w-[40px] h-[40px] flex items-center justify-center bg-white border border-[#5cb85c] text-[#5cb85c] rounded-lg shadow-sm hover:bg-[#5cb85c] hover:text-white transition-all duration-200 cursor-pointer"
                                   title="Edit User"
                                 >
                                   <LuPencil className="text-base" />
@@ -649,17 +644,15 @@ const UserManagementPage = () => {
                     {/* User Role */}
                     <div className="flex flex-col gap-1.5">
                       <label className="text-sm font-semibold text-textColor">User Role *</label>
-                      <select
-                        name="role"
+                      <CustomDropdown
                         value={formData.role}
-                        onChange={handleInputChange}
-                        className="h-[46px] px-4 border border-borderColor rounded-xl text-sm bg-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary text-textColor cursor-pointer"
-                        required
-                      >
-                        <option value="User">User</option>
-                        <option value="Administrator">Administrator</option>
-                        <option value="SPV">SPV</option>
-                      </select>
+                        onChange={(val) => handleInputChange({ target: { name: 'role', value: val } })}
+                        options={[
+                          { label: 'User', value: 'User' },
+                          { label: 'Administrator', value: 'Administrator' },
+                          { label: 'SPV', value: 'SPV' }
+                        ]}
+                      />
                     </div>
 
                     {/* Designation */}

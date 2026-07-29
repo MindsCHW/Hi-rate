@@ -232,6 +232,7 @@ const CloneRatingPage = ({ rowData = {}, config }) => {
                 activeIndex={activeImageIndex} 
                 onIndexChange={handleImageIndexChange} 
                 isEditMode={isEditMode}
+                baseChainage={displayChainage}
                 onEscape={() => {
                   if (isLargeScreen) setIsLargeScreen(false);
                   else navigate(-1);

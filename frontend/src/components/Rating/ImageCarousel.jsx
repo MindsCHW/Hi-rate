@@ -175,6 +175,17 @@ const ImageCarousel = ({ images = [], activeIndex, onIndexChange, isEditMode = f
                       draggable={false}
                     />
                     
+                    {/* Chainage Display Inside Image */}
+                    <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur px-4 py-1.5 rounded-full shadow-md z-40 text-gray-800 font-bold text-sm pointer-events-none transition-opacity">
+                      {baseChainage ? (
+                        (() => {
+                          const centerIdx = Math.floor(images.length / 2);
+                          const offset = index - centerIdx;
+                          return offset === 0 ? baseChainage : (parseFloat(baseChainage) + offset * 0.01).toFixed(2);
+                        })()
+                      ) : ''}
+                    </div>
+                    
                     {/* Fullscreen Button */}
                     <button
                       onClick={(e) => {

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { cn } from '../utils/cn';
-import { MdStarRate, MdPerson, MdChevronLeft, MdChevronRight, MdClose, MdDashboard, MdContentCopy, MdCheck, MdNotifications, MdGroup, MdAnalytics } from 'react-icons/md';
+import { MdStarRate, MdPerson, MdChevronLeft, MdChevronRight, MdClose, MdDashboard, MdContentCopy, MdCheck, MdNotifications, MdGroup } from 'react-icons/md';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const projectOptions = [
@@ -34,31 +34,16 @@ const Sidebar = () => {
   const [openMenu, setOpenMenu] = useState(null);
   const sidebarRef = useRef(null);
 
-  // Single click expandable submenu state for Dashboard
-  const [isDashboardOpen, setIsDashboardOpen] = useState(() => {
-    return location.pathname === '/dashboard' || location.pathname === '/strip-chart' || location.pathname === '/dpr-strip-chart';
-  });
-
-  // Sync isDashboardOpen on active route changes
-  useEffect(() => {
-    if (location.pathname === '/dashboard' || location.pathname === '/strip-chart' || location.pathname === '/dpr-strip-chart') {
-      setIsDashboardOpen(true);
-    }
-  }, [location.pathname]);
-
-  // Close openMenu and isDashboardOpen (if collapsed) when clicking outside
+  // Close openMenu when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (sidebarRef.current && !sidebarRef.current.contains(event.target)) {
         setOpenMenu(null);
-        if (isCollapsed) {
-          setIsDashboardOpen(false);
-        }
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [isCollapsed]);
+  }, []);
 
   useEffect(() => {
     const handler = () => setIsMobileOpen(prev => !prev);
@@ -73,7 +58,6 @@ const Sidebar = () => {
     { name: 'Clone Page', icon: MdContentCopy, path: '/demo' },
     { name: 'Notifications', icon: MdNotifications, path: '/notifications' },
     { name: 'Users', icon: MdGroup, path: '/users' },
-    { name: 'User Insights', icon: MdAnalytics, path: '/user-insights' },
   ];
 
   // Helper to get active project from either query param or path
@@ -91,11 +75,11 @@ const Sidebar = () => {
   const activeProject = getCurrentProject();
 
   const handleNav = (path, proj) => {
-    const targetProj = proj || activeProject;
-    if (targetProj) {
-      if (path === '/rating') navigate(`${path}/${targetProj}`);
-      else navigate(`${path}?project=${targetProj}`);
+    if (proj) {
+      if (path === '/rating') navigate(`${path}/${proj}`);
+      else navigate(`${path}?project=${proj}`);
     } else {
+      // Always navigate to the root of the tab (home page for that tab)
       navigate(path);
     }
     setIsMobileOpen(false); // Close mobile drawer after navigation
@@ -108,17 +92,14 @@ const Sidebar = () => {
     
     if (isDashboard) {
       if (clickTimeout.current) {
-        // Double click detected - toggle original project selector menu
+        // Double click detected
         clearTimeout(clickTimeout.current);
         clickTimeout.current = null;
         setOpenMenu(prev => prev === item.name ? null : item.name);
       } else {
-        // First click (single-click delayed by 250ms)
+        // First click
         clickTimeout.current = setTimeout(() => {
           clickTimeout.current = null;
-          // Toggle submenu expansion
-          setIsDashboardOpen(prev => !prev);
-          // Navigate to dashboard if not already there
           handleNav(item.path);
         }, 250); // 250ms delay to wait for second click
       }

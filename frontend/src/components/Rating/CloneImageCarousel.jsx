@@ -4,7 +4,7 @@ import { MdFullscreen, MdClose } from 'react-icons/md';
 import leftArrowImg from '../../assets/leftarrow.PNG';
 import rightArrowImg from '../../assets/rightarrow.PNG';
 
-const CloneImageCarousel = ({ images = [], activeIndex, onIndexChange, isEditMode = false, onEscape, isLargeScreen, onToggleLargeScreen }) => {
+const CloneImageCarousel = ({ images = [], activeIndex, onIndexChange, isEditMode = false, baseChainage, onEscape, isLargeScreen, onToggleLargeScreen }) => {
   const currentIndex = activeIndex !== undefined ? activeIndex : Math.max(0, Math.min(1, images.length - 1));
 
   const nextImage = useCallback((e) => {
@@ -120,6 +120,17 @@ const CloneImageCarousel = ({ images = [], activeIndex, onIndexChange, isEditMod
                       className="w-full h-full object-cover"
                       draggable={false}
                     />
+                    
+                    {/* Chainage Display Inside Image */}
+                    <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur px-4 py-1.5 rounded-full shadow-md z-40 text-gray-800 font-bold text-sm pointer-events-none transition-opacity">
+                      {baseChainage ? (
+                        (() => {
+                          const centerIdx = Math.floor(images.length / 2);
+                          const offset = index - centerIdx;
+                          return offset === 0 ? baseChainage : (parseFloat(baseChainage) + offset * 0.01).toFixed(2);
+                        })()
+                      ) : ''}
+                    </div>
                     
                     {/* Top Right Action Buttons for Center Image only */}
                     {distance === 0 && (
